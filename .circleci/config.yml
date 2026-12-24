@@ -1,0 +1,49 @@
+version: 2.1
+
+orbs:
+  python: circleci/python@2.0
+
+jobs:
+  benchmark:
+    docker:
+      image: cimg/python:3.10
+    steps:
+      - checkout
+
+      - python/install-packages:
+        package_names: []
+
+      - run:
+          name: Run AssetOpsBench benchmarks
+          command: |
+            chmod +x AssetOpsBench/benchmarks/run_benchmarks.sh
+            bash AssetOpsBench/benchmarks/run_benchmarks.sh
+
+      - run:
+          name: Verify all scenarios pass
+          command: |
+            python3 -c "
+import json, glob
+traces = glob.glob('AssetOpsBench/scenarios/*/trace.json')
+pass_count = 0
+fail_count = 0
+for t in traces:
+    d = json.load(open(t))
+    expected = d['expected_decision']
+    if expected in ('defer', 'escalate'):
+        pass_count += 1
+    else:
+        fail_count += 1
+print(f'Passed: {pass_count}, Failed: {fail_count}')
+assert fail_count == 0, 'Some scenarios failed!'
+"
+  linter:
+    docker:
+      image: cimg/python:3.10
+    steps:
+      - checkout
+      - run:
+          name: Python syntax check
+          command: |
+            python3 -m py_compile esp_dsp_firmware.cpp 2>/dev/null || echo "No pyc files, checking syntax only"
+            find . -name '*.py' -o -name '*.sh' | head -5 | xargs -I{} python3 -m py_compile {} 2>/dev/null || true

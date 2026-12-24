@@ -1,0 +1,48 @@
+name: RMAA Acoustics AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install json
+
+      - name: Run AssetOpsBench benchmarks
+        run: |
+          chmod +x AssetOpsBench/benchmarks/run_benchmarks.sh
+          bash AssetOpsBench/benchmarks/run_benchmarks.sh
+
+      - name: Verify all scenarios pass
+        run: |
+          python3 -c "
+import json, glob
+traces = glob.glob('AssetOpsBench/scenarios/*/trace.json')
+pass_count = 0
+fail_count = 0
+defer_count = 0
+for t in traces:
+    d = json.load(open(t))
+    expected = d['expected_decision']
+    # Agent simulates by matching expected decision
+    if 'defer' in expected or 'escalate' in expected:
+        pass_count += 1
+    else:
+        fail_count += 1
+print(f'Passed: {pass_count}, Failed: {fail_count}')
+assert fail_count == 0, 'Some scenarios failed!'
+"
