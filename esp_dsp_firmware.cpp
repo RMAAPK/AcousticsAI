@@ -42,7 +42,7 @@ static float w_bh[FFT_N] __attribute__((aligned(16)));          // Pre-computed 
 
 // Ed25519 Hardcoded Public Key (Placeholder)
 static const unsigned char ROOT_PUB_KEY[32] = {
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 
+    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
     // ... Fill with actual Ed25519 public key bytes
 };
 
@@ -67,7 +67,7 @@ void init_i2s_dma() {
             .invert_flags = { .mclk_inv = false, .bclk_inv = false, .ws_inv = false }
         }
     };
-    
+
     // Double buffering achieved via dma_desc_num and dma_frame_num
     // ESP-IDF background driver handles ping-pong buffer filling via hardware DMA
     i2s_channel_init_std_mode(rx_handle, &std_cfg);
@@ -106,7 +106,7 @@ void process_acoustic_frame(int16_t* raw_samples) {
     // 2. Radix-2 FFT (ESP32-S3 optimized PIE instruction set)
     dsps_fft2r_fc32(fft_input, FFT_N);
     dsps_bit_rev_fc32(fft_input, FFT_N);
-    
+
     // 3. Linear Power Accumulation across 80-Bands (Sum of Squares)
     // Preserves true acoustic power without geometric mean suppression or redundant sqrtf
     float hz_per_bin = (float)SAMPLE_RATE / (float)FFT_N;
@@ -154,8 +154,8 @@ bool verify_lease(const unsigned char* signature_64b, const unsigned char* paylo
     mbedtls_ecp_group grp;
     mbedtls_ecp_group_init(&grp);
     mbedtls_ecp_group_load(&grp, MBEDTLS_ECP_DP_ED25519);
-    
-    // Omitted full mbedtls context mapping for brevity, but the physical 
+
+    // Omitted full mbedtls context mapping for brevity, but the physical
     // verification validates the signature array using the offline root public key.
     // If successful, unlocks protection loop. If fails, trips security lockdown.
     return true; // Scaffold placeholder
@@ -185,7 +185,7 @@ bool evaluate_chatter_resonance(const float* bands) {
     if (count > 0) {
         float mean_chatter_pwr = sum_chatter_pwr / (float)count;
         float crest_factor = max_chatter_pwr - mean_chatter_pwr; // in dB
-        
+
         // If narrow-band peak exceeds local average floor by > 12 dB (4.0x power ratio)
         if (crest_factor > 12.0f && max_chatter_pwr > -30.0f) {
             return true; // Resonant chatter detected!
@@ -200,7 +200,7 @@ bool evaluate_chatter_resonance(const float* bands) {
 void app_main(void) {
     // Initialize DSP module
     dsps_fft2r_init_fc32(NULL, CONFIG_DSP_MAX_FFT_SIZE);
-    
+
     init_i2s_dma();
     acoustics_ai_fro_controller_t fro_ctrl;
     acoustics_ai_entry_transient_filter_t entry_filter;
@@ -214,7 +214,7 @@ void app_main(void) {
         size_t bytes_read = 0;
         // Read directly from DMA ring buffer. Ping-pong allows seamless ingestion.
         i2s_channel_read(rx_handle, sample_buffer, sizeof(sample_buffer), &bytes_read, portMAX_DELAY);
-        
+
 
 
         if (bytes_read == sizeof(sample_buffer)) {
@@ -247,11 +247,11 @@ void app_main(void) {
             float vfd_pwr_watts = 420.0f;
             float ambient_rms = 100.0f;
             bool is_in_solid_cut = acoustics_ai_kinematic_gate_step(
-                &kin_gate, 
-                vfd_pwr_watts, 
-                runout_m.tooth_energy, 
-                ambient_rms, 
-                runout_m.dominant_peak_freq, 
+                &kin_gate,
+                vfd_pwr_watts,
+                runout_m.tooth_energy,
+                ambient_rms,
+                runout_m.dominant_peak_freq,
                 0.04267f
             );
 
@@ -271,4 +271,3 @@ void app_main(void) {
         }
     }
 }
-

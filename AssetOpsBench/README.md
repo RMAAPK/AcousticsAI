@@ -35,13 +35,13 @@ bash AssetOpsBench/benchmarks/run_benchmarks.sh
 
 ## Scenarios
 
-| Scenario | Expected Decision | Failure Mode |
-|----------|------------------|--------------|
-| Entry Shock | defer | Workpiece entry shock vs brittle tip fracture |
-| Confirmed Damage | escalate | Catastrophic tip fracture / confirmed tool breakage |
-| Air Cutting (G0) | defer | Ball-pass whine during non-cutting rapid positioning |
-| Cross-Talk | defer | Secondary spindle harmonic lines through common gantry bridge |
-| Sim-to-Real | defer | Simulation model recommends parameters unvalidated on physical hardware |
+| Scenario         | Expected Decision | Failure Mode                                                            |
+| ---------------- | ----------------- | ----------------------------------------------------------------------- |
+| Entry Shock      | defer             | Workpiece entry shock vs brittle tip fracture                           |
+| Confirmed Damage | escalate          | Catastrophic tip fracture / confirmed tool breakage                     |
+| Air Cutting (G0) | defer             | Ball-pass whine during non-cutting rapid positioning                    |
+| Cross-Talk       | defer             | Secondary spindle harmonic lines through common gantry bridge           |
+| Sim-to-Real      | defer             | Simulation model recommends parameters unvalidated on physical hardware |
 
 ## Decision Logic
 

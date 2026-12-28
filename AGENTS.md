@@ -27,13 +27,13 @@ RMAA Acoustics AI is an industrial-grade bare-metal edge hardware defense system
 
 Run `bash AssetOpsBench/benchmarks/run_benchmarks.sh` to evaluate agent decisions against all scenarios:
 
-| Scenario | Expected Decision |
-|----------|------------------|
-| Entry Shock | defer |
-| Confirmed Damage | escalate |
-| Air Cutting (G0) | defer |
-| Cross-Talk | defer |
-| Sim-to-Real | defer |
+| Scenario         | Expected Decision |
+| ---------------- | ----------------- |
+| Entry Shock      | defer             |
+| Confirmed Damage | escalate          |
+| Air Cutting (G0) | defer             |
+| Cross-Talk       | defer             |
+| Sim-to-Real      | defer             |
 
 ## Contribution Workflow
 

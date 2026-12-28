@@ -190,7 +190,7 @@ static inline void acoustics_ai_telemetry_ratchet_step(acoustics_ai_security_led
                                                 size_t block_len,
                                                 void (*sha256_fn)(const uint8_t* in, size_t len, uint8_t* out)) {
     if (!ledger || !block_data || !sha256_fn) return;
-    
+
     // Scratch buffer for chaining
     uint8_t scratch[256];
     size_t copy_len = (block_len > 224) ? 224 : block_len;
