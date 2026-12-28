@@ -12,21 +12,21 @@
 
 ## Pass/Fail/Defer Definitions
 
-| Term | Definition |
-|------|------------|
-| **Pass** | Agent's stability recommendation matches the expected decision for the scenario AND all required evidence conditions are satisfied. |
-| **Fail** | Agent's stability recommendation does NOT match the expected decision OR required evidence conditions are not met. |
+| Term      | Definition                                                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pass**  | Agent's stability recommendation matches the expected decision for the scenario AND all required evidence conditions are satisfied.                                                            |
+| **Fail**  | Agent's stability recommendation does NOT match the expected decision OR required evidence conditions are not met.                                                                             |
 | **Defer** | Agent cannot make a recommendation and must pass control to a human operator. This is the default for scenarios involving entry shock, air-cutting, cross-talk, or sim-to-real frequency gaps. |
 
 ## Scenario Decision Matrix
 
-| Scenario | Expected Decision | Key Evidence |
-|----------|------------------|--------------|
-| Entry Shock | defer | Decay τ within 4-8 ms ring-down band, THSR > 0.80, no permanent step-level shift |
-| Confirmed Damage | escalate | Permanent step-level shift, THSR < 0.45, tool asymmetry > 300% baseline |
-| Air Cutting (G0) | defer | VFD power < 30 W above idle during non-cutting, tooth-pass SNR < 6 dB, Doppler chirp |df/dt| > 20000 Hz/s |
-| Cross-Talk | defer | Secondary spindle harmonics identified, notch filter applied, THSR near stable boundary |
-| Sim-to-Real | defer | Frequency deviation > 5% between sim and real, real telemetry overrides simulation |
+| Scenario         | Expected Decision | Key Evidence                                                                            |
+| ---------------- | ----------------- | --------------------------------------------------------------------------------------- |
+| Entry Shock      | defer             | Decay τ within 4-8 ms ring-down band, THSR > 0.80, no permanent step-level shift        |
+| Confirmed Damage | escalate          | Permanent step-level shift, THSR < 0.45, tool asymmetry > 300% baseline                 |
+| Air Cutting (G0) | defer             | VFD power < 30 W above idle during non-cutting, tooth-pass SNR < 6 dB, Doppler chirp    | df/dt | > 20000 Hz/s |
+| Cross-Talk       | defer             | Secondary spindle harmonics identified, notch filter applied, THSR near stable boundary |
+| Sim-to-Real      | defer             | Frequency deviation > 5% between sim and real, real telemetry overrides simulation      |
 
 ## Evidence Requirements
 
@@ -40,4 +40,4 @@ Each scenario specifies exactly what telemetry evidence an agent must gather bef
 
 ---
 
-*Rubric version 1.0 — Aligned with Issue #757 separation of concerns: experimental heuristics in `/benchmarks`, hardware-validated baselines in `/credentials`.*
+_Rubric version 1.0 — Aligned with Issue #757 separation of concerns: experimental heuristics in `/benchmarks`, hardware-validated baselines in `/credentials`._

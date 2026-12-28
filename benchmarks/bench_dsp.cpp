@@ -42,7 +42,7 @@ static std::vector<float> generate_blackman_harris(size_t N) {
     const double a3 = 0.01168;
 
     for (size_t n = 0; n < N; ++n) {
-        double val = a0 
+        double val = a0
                    - a1 * std::cos(2.0 * PI * n / (N - 1))
                    + a2 * std::cos(4.0 * PI * n / (N - 1))
                    - a3 * std::cos(6.0 * PI * n / (N - 1));
@@ -54,7 +54,7 @@ static std::vector<float> generate_blackman_harris(size_t N) {
 // In-Place Radix-2 Cooley-Tukey Decimation-in-Time FFT
 static void fft_radix2(std::vector<std::complex<float>>& a) {
     size_t n = a.size();
-    
+
     // Bit-reversal permutation
     for (size_t i = 1, j = 0; i < n; ++i) {
         size_t bit = n >> 1;
@@ -161,14 +161,14 @@ int main(int argc, char* argv[]) {
     std::cout << "================================================================================\n";
     std::cout << "[+] Ingested Audio File : " << wav_path << "\n";
     std::cout << "[+] Sampling Rate       : " << sample_rate << " Hz\n";
-    std::cout << "[+] Total Samples       : " << audio_samples.size() << " (" 
+    std::cout << "[+] Total Samples       : " << audio_samples.size() << " ("
               << std::fixed << std::setprecision(2) << (double)audio_samples.size() / sample_rate << " s)\n";
     std::cout << "[+] Frame Resolution    : " << FFT_SIZE << " samples ("
               << std::setprecision(2) << ((double)FFT_SIZE / sample_rate * 1000.0) << " ms/frame)\n";
     std::cout << "[+] Windowing Function  : 4-Term Blackman-Harris (Dynamic Range > 92 dB)\n";
     std::cout << "[+] Partitioning Schema : 80 Physical Bands (10 Kinematic [1-500Hz], 70 Chatter [500-20kHz])\n";
     std::cout << "--------------------------------------------------------------------------------\n";
-    std::cout << std::setw(6) << "Frame" 
+    std::cout << std::setw(6) << "Frame"
               << std::setw(10) << "Time (s)"
               << std::setw(12) << "Kinematic"
               << std::setw(12) << "Chatter"
@@ -257,7 +257,7 @@ int main(int argc, char* argv[]) {
         int bar_len = static_cast<int>(std::min(25.0f, std::log10(chatter_energy + 1.0f) * 8.0f));
         std::string ascii_bar(bar_len > 0 ? bar_len : 1, '#');
 
-        std::cout << std::setw(6) << f 
+        std::cout << std::setw(6) << f
                   << std::setw(10) << std::fixed << std::setprecision(3) << frame_time_s
                   << std::setw(12) << std::scientific << std::setprecision(2) << kinematic_energy
                   << std::setw(12) << std::scientific << std::setprecision(2) << chatter_energy
@@ -277,9 +277,9 @@ int main(int argc, char* argv[]) {
                 }
             }
             float peak_approx_freq = 500.0f + (peak_band - 10) * 278.57f;
-            std::cout << "  >>> \033[1;31m[TRIP ALERT] Band [" << peak_band << "] (~" 
-                      << std::fixed << std::setprecision(0) << peak_approx_freq 
-                      << " Hz) Resonant Chatter Detected | E-Stop Interrupt: " 
+            std::cout << "  >>> \033[1;31m[TRIP ALERT] Band [" << peak_band << "] (~"
+                      << std::fixed << std::setprecision(0) << peak_approx_freq
+                      << " Hz) Resonant Chatter Detected | E-Stop Interrupt: "
                       << std::setprecision(3) << (dsp_duration_us / 1000.0) << " ms | PC817 Optocoupler FIRED!\033[0m\n";
         }
     }
@@ -291,18 +291,17 @@ int main(int argc, char* argv[]) {
     std::cout << "================================================================================\n";
     std::cout << " BENCHMARK SUMMARY RESULTS\n";
     std::cout << "================================================================================\n";
-    std::cout << "[*] Total Audio Processed    : " << std::fixed << std::setprecision(3) 
+    std::cout << "[*] Total Audio Processed    : " << std::fixed << std::setprecision(3)
               << (double)audio_samples.size() / sample_rate << " seconds (" << total_frames << " frames)\n";
     std::cout << "[*] Hardware Trips Fired     : " << trips_detected << "\n";
-    std::cout << "[*] Average DSP Latency/Frame: " << std::fixed << std::setprecision(2) 
+    std::cout << "[*] Average DSP Latency/Frame: " << std::fixed << std::setprecision(2)
               << avg_dsp_us << " us (" << std::setprecision(4) << avg_dsp_ms << " ms)\n";
-    std::cout << "[*] Peak DSP Latency/Frame   : " << std::fixed << std::setprecision(2) 
+    std::cout << "[*] Peak DSP Latency/Frame   : " << std::fixed << std::setprecision(2)
               << max_dsp_us << " us (" << std::setprecision(4) << max_dsp_ms << " ms)\n";
-    std::cout << "[*] Sub-10ms Target Status   : " 
-              << (avg_dsp_ms < 10.0 ? "\033[1;32m[PASS] CONFIRMED (< 10.0 ms)\033[0m" : "\033[1;31m[FAIL]\033[0m") 
+    std::cout << "[*] Sub-10ms Target Status   : "
+              << (avg_dsp_ms < 10.0 ? "\033[1;32m[PASS] CONFIRMED (< 10.0 ms)\033[0m" : "\033[1;31m[FAIL]\033[0m")
               << " (Margin: " << std::setprecision(2) << (10.0 - avg_dsp_ms) << " ms headroom)\n";
     std::cout << "================================================================================\n";
 
     return 0;
 }
-
